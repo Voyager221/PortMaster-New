@@ -31,6 +31,7 @@ fi
 
 [ "${DEVICE_CPU:-}" = "h700" ] && export UA_SOC_MODEL=H700 UA_SOC_MANUFACTURER=Allwinner
 export UA_MAX_DT=0.05
+export UA_GL_MEMO=0
 export UA_POINTER=touch
 export UA_POINTER_BUTTONS=a:left
 
