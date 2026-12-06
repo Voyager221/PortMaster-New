@@ -19,7 +19,7 @@ cd "$GAMEDIR"
 > "$GAMEDIR/log.txt" && exec > >(tee "$GAMEDIR/log.txt") 2>&1
 
 if [ ! -f player/.ready ]; then
-    bash setup/install.sh || { pm_message "Setup failed. See log.txt in ashorthike."; sleep 6; exit 1; }
+    bash setup/install || { pm_message "Setup failed. See log.txt in ashorthike."; sleep 6; exit 1; }
 fi
 
 export SDL_GAMECONTROLLERCONFIG="$sdl_controllerconfig"
@@ -31,7 +31,8 @@ export UA_PREFS_DEFAULTS='TARGET_FPS_=30 PIXWIDTH_=240 FPS_=0 vsync=0 base_level
 export UA_QUALITY='msaa=0,pixel_lights=1,anisotropic=1,soft_particles=0'
 [ "${DEVICE_CPU:-}" != h700 ] || export UA_SOC_MODEL=H700 UA_SOC_MANUFACTURER=Allwinner
 [ ! -f port.env ] || source port.env
-binary=ashorthike-host
+binary=ashorthike.aarch64
+chmod +x "$GAMEDIR/$binary"
 pm_platform_helper "$GAMEDIR/$binary"
 $GPTOKEYB2 "$binary" &
 "$GAMEDIR/$binary" "$GAMEDIR/player"

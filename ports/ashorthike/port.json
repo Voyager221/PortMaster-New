@@ -31,6 +31,13 @@
       "aarch64"
     ],
     "min_glibc": "2.43",
-    "exp": false
+    "exp": false,
+    "store": [
+      {
+        "name": "Steam",
+        "gameurl": "https://store.steampowered.com/app/1055540/A_Short_Hike/",
+        "developerurl": "https://adamgryu.com/"
+      }
+    ]
   }
 }
