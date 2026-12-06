@@ -18,14 +18,6 @@ else
     exit 1
 fi
 
-sha_base=$(sha256sum -- "$base_apk"); sha_base=${sha_base%% *}
-sha_split=$(sha256sum -- "$split_apk"); sha_split=${sha_split%% *}
-if [[ $sha_base != a406ce01180d4cbd658fd0f2d4c431545555032f34bdf1bf359904234e408aa9 ||
-      $sha_split != 7785aab31fe06a53490b4feba2b32b33aedd26a4c7f015c2fdfe77706bfb2841 ]]; then
-    printf '%s\n' 'Unrecognized APK files. Expected Alto'\''s Odyssey 1.0.45 (110) arm64.' >&2
-    exit 1
-fi
-
 setup/pmu apk "$base_apk" "$split_apk" "$staging/player" --target arm64
 test -s "$staging/player/base.apk"
 test -s "$staging/player/android_package.json"
